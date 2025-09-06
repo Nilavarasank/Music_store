@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About - MusicWonder</title>
+  <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      color: #222;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #1e6bfa;
+      padding: 15px 30px;
+      color: white;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+    }
+
+    .navbar nav a {
+      margin-left: 20px;
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .navbar nav a:hover,
+    .navbar nav a.active {
+      text-decoration: underline;
+    }
+
+    .about-hero {
+      background: linear-gradient(to right, #5a2d82, #3ba8a8);
+      color: white;
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .about-hero h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    .about-content {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 60px 10%;
+      gap: 40px;
+      background: #f5f5f5;
+    }
+
+    .about-content .text {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .about-content .text h2 {
+      color: #1e6bfa;
+      margin-top: 20px;
+    }
+
+    .about-content ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .about-content ul li {
+      margin: 10px 0;
+      font-size: 1.1rem;
+    }
+
+    .about-content .image {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .about-content .image img {
+      width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .footer {
+      background: #222;
+      color: #ccc;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">
+      🎵 <strong>MusicWonder</strong>
+    </div>
+    <nav>
+    <a href="/">Home</a>
+    <a href="/shop">Shop</a>
+    <a href="/cart">Cart</a>
+    <a href="/support">Support</a>
+    <a href="/about">About</a>
+    <a href="/login">Login</a>
+  </header>
+
+  <section class="about-hero">
+    <h1>About MusicWonder</h1>
+    <p>Empowering musicians with the right instruments, delivered with passion and precision.</p>
+  </section>
+
+  <section class="about-content">
+    <div class="text">
+      <h2>Who We Are</h2>
+      <p>
+        MusicWonder is your trusted partner in your musical journey. Whether you're a budding artist or a seasoned performer, we provide a wide variety of high-quality instruments to meet your unique needs. From guitars and keyboards to percussion and studio gear — we’ve got it all.
+      </p>
+
+      <h2>Why Choose Us?</h2>
+      <ul>
+        <li>🎶 Curated collection of top-brand instruments</li>
+        <li>🚚 Fast and safe doorstep delivery</li>
+        <li>🛡️ 100% secure payment & return policies</li>
+        <li>🤝 Excellent customer support and community</li>
+      </ul>
+    </div>
+    <div class="image">
+      <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4" alt="Team playing music" />
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2025 MusicWonder. All rights reserved.</p>
+  </footer>
+</body>
+</html>

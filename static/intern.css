@@ -1,0 +1,211 @@
+body {
+  .footer {
+  background-color: #0d1b2a;
+  color: #dce3ed;
+  padding: 60px 20px 30px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  max-width: 1200px;
+  margin: auto;
+  gap: 30px;
+}
+
+.footer-container > div {
+  flex: 1 1 220px;
+  min-width: 220px;
+}
+
+.footer-about h3 {
+  color: #ffd700;
+  margin-bottom: 15px;
+}
+
+.footer-about p {
+  line-height: 1.6;
+}
+
+.footer-links h4,
+.footer-contact h4,
+.footer-subscribe h4 {
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links li {
+  margin-bottom: 8px;
+}
+
+.footer-links a {
+  color: #dce3ed;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: #ffd700;
+  text-decoration: underline;
+}
+
+.footer-contact p {
+  margin-bottom: 8px;
+}
+
+.footer-subscribe input {
+  padding: 10px;
+  width: 100%;
+  margin-top: 10px;
+  border: none;
+  border-radius: 5px;
+}
+
+.footer-subscribe button {
+  margin-top: 10px;
+  background-color: #ff4081;
+  border: none;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.footer-subscribe button:hover {
+  background-color: #ff1c66;
+}
+
+.footer-social {
+  margin-top: 15px;
+}
+
+.footer-social a {
+  margin-right: 10px;
+  display: inline-block;
+}
+
+.footer-social img {
+  width: 24px;
+  height: 24px;
+  filter: brightness(1.2);
+  transition: transform 0.3s;
+}
+
+.footer-social img:hover {
+  transform: scale(1.2);
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 40px;
+  border-top: 1px solid #1e2a38;
+  padding-top: 20px;
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #1e6bfa;
+  color: white;
+  padding: 10px 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  font-size: 1.4rem;
+}
+
+.logo span {
+  margin-right: 8px;
+}
+
+.navbar input[type="text"] {
+  padding: 8px;
+  border-radius: 5px;
+  border: none;
+  width: 300px;
+  font-size: 1rem;
+}
+
+.navbar nav a {
+  margin: 0 10px;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.navbar nav a:hover {
+  text-decoration: underline;
+}
+
+.hero {
+  background: linear-gradient(to right, #5a2d82, #3ba8a8);
+  color: white;
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.hero .highlight {
+  color: #f4ce42;
+  font-size: 1.3rem;
+}
+
+.hero button {
+  padding: 12px 24px;
+  margin-top: 20px;
+  font-size: 1rem;
+  background-color: #ff3f86;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+}
+
+.hero button:hover {
+  background-color: #e73575;
+}
+
+.features {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  background: #f5f5f5;
+  padding: 50px 20px;
+}
+
+.feature-card {
+  background: white;
+  border-radius: 10px;
+  padding: 30px;
+  text-align: center;
+  width: 250px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.feature-card .icon {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.feature-card h3 {
+  margin: 10px 0 5px;
+}
+
+.feature-card p {
+  font-size: 0.95rem;
+  color: #333;
+}

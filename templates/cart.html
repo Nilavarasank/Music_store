@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Your Cart | Music Wonder World</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+    }
+
+    header {
+      background-color: #1e1e1e;
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header nav a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      background: white;
+      border-radius: 8px;
+      padding: 30px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      margin-top: 0;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid #ddd;
+      padding: 15px 0;
+    }
+
+    .cart-item img {
+      height: 80px;
+      margin-right: 20px;
+    }
+
+    .cart-item-info {
+      flex-grow: 1;
+    }
+
+    .cart-item-info h4 {
+      margin: 0;
+    }
+
+    .remove-btn {
+      background: #dc3545;
+      color: white;
+      padding: 6px 12px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .remove-btn:hover {
+      background: #c82333;
+    }
+
+    .total {
+      text-align: right;
+      font-size: 1.2em;
+      margin-top: 20px;
+    }
+
+    .checkout-btn {
+      background: #28a745;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      margin-top: 20px;
+      float: right;
+      font-size: 1em;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .checkout-btn:hover {
+      background: #218838;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">🛒 Your Cart</div>
+    <nav>
+      <a href="/index.html">Home</a>
+      <a href="/products.html">Continue Shopping</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h2>Your Selected Instruments</h2>
+    <div id="cart-container"></div>
+    <div class="total" id="total-price">Total: $0</div>
+    <button class="checkout-btn" onclick="checkout()">Checkout</button>
+  </div>
+
+  <script>
+    const products = {
+      1: { name: "Yamaha Acoustic Guitar", price: 220, image: "aa.jpg" },
+      2: { name: "Casio CT-X700", price: 180, image: "bbv.jpg" },
+      3: { name: "Pearl Roadshow Drum Set", price: 499, image: "cc.jpg" },
+      4: { name: "Fender Electric Guitar", price: 350, image: "dd.jpg" },
+      5: { name: "Yamaha PSS-F30 Mini", price: 110, image: "https://i.imgur.com/XDhCks1.png" },
+      6: { name: "Roland V-Drums Lite", price: 650, image: "https://i.imgur.com/qCDYlMK.png" }
+    };
+
+    const cart = JSON.parse(localStorage.getItem("cart") || "[]");
+    const cartContainer = document.getElementById("cart-container");
+    const totalDisplay = document.getElementById("total-price");
+
+    function renderCart() {
+      cartContainer.innerHTML = "";
+      let total = 0;
+
+      if (cart.length === 0) {
+        cartContainer.innerHTML = "<p>Your cart is empty.</p>";
+        totalDisplay.textContent = "Total: $0";
+        return;
+      }
+
+      cart.forEach((id, index) => {
+        const product = products[id];
+        total += product.price;
+
+        const item = document.createElement("div");
+        item.className = "cart-item";
+        item.innerHTML = `
+          <img src="${product.image}" alt="${product.name}">
+          <div class="cart-item-info">
+            <h4>${product.name}</h4>
+            <p>Price: $${product.price}</p>
+          </div>
+          <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+        `;
+        cartContainer.appendChild(item);
+      });
+
+      totalDisplay.textContent = `Total: $${total}`;
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      renderCart();
+    }
+
+    function checkout() {
+      if (cart.length === 0) {
+        alert("Your cart is empty.");
+        return;
+      }
+      alert("Thank you for your order! A confirmation email has been sent.");
+      localStorage.removeItem("cart");
+      window.location.href = "index.html";
+    }
+
+    renderCart();
+  </script>
+
+</body>
+</html>

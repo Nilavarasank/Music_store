@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Support - MusicWonder</title>
+  <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f8f9fb;
+      color: #222;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #1e6bfa;
+      padding: 15px 30px;
+      color: white;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+    }
+
+    .navbar nav a {
+      margin-left: 20px;
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .navbar nav a:hover,
+    .navbar nav a.active {
+      text-decoration: underline;
+    }
+
+    .support-hero {
+      background: linear-gradient(to right, #5a2d82, #3ba8a8);
+      color: white;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .support-hero h1 {
+      font-size: 2.8rem;
+      margin-bottom: 10px;
+    }
+
+    .support-content {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 50px;
+      padding: 60px 10%;
+    }
+
+    .support-form {
+      flex: 1;
+      min-width: 300px;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+
+    .support-form h2 {
+      margin-bottom: 20px;
+      color: #1e6bfa;
+    }
+
+    .support-form input,
+    .support-form textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    .support-form button {
+      padding: 12px 24px;
+      background-color: #1e6bfa;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .support-form button:hover {
+      background-color: #155ace;
+    }
+
+    .faq-section {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .faq-section h2 {
+      color: #1e6bfa;
+      margin-bottom: 20px;
+    }
+
+    .faq-item {
+      margin-bottom: 20px;
+    }
+
+    .faq-item h4 {
+      margin-bottom: 5px;
+      font-size: 1.1rem;
+    }
+
+    .faq-item p {
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    .footer {
+      background: #222;
+      color: #ccc;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">
+      🎵 <strong>MusicWonder</strong>
+    </div>
+    <nav>
+      <a href="/index.html">Home</a>
+      <a href="/products.html">Shop</a>
+      
+      <a href="/about.html">About</a>
+      <a href="/support.html" class="active">Support</a>
+    </nav>
+  </header>
+
+  <section class="support-hero">
+    <h1>Need Help? We're Here for You</h1>
+    <p>Contact our support team or find answers to common questions</p>
+  </section>
+
+  <section class="support-content">
+    <div class="support-form">
+      <h2>Contact Support</h2>
+<form method="POST" action="/support">
+  <input type="text" name="name" placeholder="Your Name" required><br><br>
+  <input type="email" name="email" placeholder="Your Email" required><br><br>
+  <textarea name="message" placeholder="Enter your support message" required></textarea><br><br>
+  <button type="submit">Send</button>
+</form>
+
+
+
+    </div>
+
+    <div class="faq-section">
+      <h2>Frequently Asked Questions</h2>
+
+      <div class="faq-item">
+        <h4>How long does delivery take?</h4>
+        <p>Standard delivery takes 3-5 business days depending on your location.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>Can I return an instrument?</h4>
+        <p>Yes! We offer a 7-day return policy for unused products in original packaging.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>Is my payment secure?</h4>
+        <p>Absolutely. We use 128-bit SSL encryption and trusted gateways.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>How do I track my order?</h4>
+        <p>You can track your order from your account page or by contacting our support.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2025 MusicWonder. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function submitSupportForm(event) {
+      event.preventDefault();
+      alert("Thanks for contacting us! We'll get back to you shortly.");
+    }
+  </script>
+</body>
+</html>

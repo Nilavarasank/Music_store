@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Shop | Music Wonder World</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #f9f9f9;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #5f2c82;
+    }
+    .filters {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .filters button {
+      margin: 5px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      background: #49a09d;
+      color: white;
+      cursor: pointer;
+      font-size: 1em;
+    }
+    .filters button:hover {
+      background: #3b8683;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .product-card {
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .product-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: contain;
+      margin-bottom: 10px;
+    }
+    .product-card h3 {
+      margin: 10px 0;
+      color: #333;
+    }
+    .product-card p {
+      font-weight: bold;
+      color: #5f2c82;
+    }
+  </style>
+</head>
+<body>
+  <h1>Shop Our Instruments</h1>
+
+  <!-- Filter Buttons -->
+  <div class="filters">
+    <button onclick="filterProducts('All')">All</button>
+    <button onclick="filterProducts('Guitar')">Guitars</button>
+    <button onclick="filterProducts('Keyboard')">Keyboards</button>
+    <button onclick="filterProducts('Drums')">Drums</button>
+  </div>
+
+  <!-- Product List -->
+  <div id="product-list" class="product-grid"></div>
+
+  <script>
+    let products = [
+      { id: 1, name: "Yamaha Acoustic Guitar", price: 220, type: "Guitar", image: "{{ url_for('static', filename='aa.jpg') }}" },
+      { id: 2, name: "Casio CT-X700", price: 180, type: "Keyboard", image: "{{ url_for('static', filename='bb.jpg') }}" },
+      { id: 3, name: "Pearl Roadshow Drum Set", price: 499, type: "Drums", image: "{{ url_for('static', filename='cc.jpg') }}" },
+      { id: 4, name: "Fender Electric Guitar", price: 350, type: "Guitar", image: "{{ url_for('static', filename='dd.jpg') }}" },
+      { id: 5, name: "Yamaha PSS-F30 Mini", price: 110, type: "Keyboard", image: "{{ url_for('static', filename='el.png') }}" },
+      { id: 6, name: "Roland V-Drums Lite", price: 650, type: "Drums", image: "{{ url_for('static', filename='hh.png') }}" }
+    ];
+
+    function displayProducts(list) {
+      const container = document.getElementById("product-list");
+      container.innerHTML = "";
+      list.forEach(p => {
+        container.innerHTML += `
+          <div class="product-card">
+            <img src="${p.image}" alt="${p.name}">
+            <h3>${p.name}</h3>
+            <p>$${p.price}</p>
+          </div>
+        `;
+      });
+    }
+
+    function filterProducts(type) {
+      if (type === "All") {
+        displayProducts(products);
+      } else {
+        displayProducts(products.filter(p => p.type === type));
+      }
+    }
+
+    // Show all products on page load
+    displayProducts(products);
+  </script>
+</body>
+</html>

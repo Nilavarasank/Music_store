@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Footer Only</title>
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f0f0;
+    }
+
+    footer {
+      background-color: #1b1b1b;
+      color: #ddd;
+      padding: 40px 30px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
+    .footer-col {
+      flex: 1 1 200px;
+      margin: 10px 20px;
+    }
+
+    .footer-col h4 {
+      margin-bottom: 15px;
+      color: #fff;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-col ul li {
+      margin: 8px 0;
+    }
+
+    .footer-col ul li a {
+      text-decoration: none;
+      color: #bbb;
+      transition: color 0.3s;
+    }
+
+    .footer-col ul li a:hover {
+      color: #fff;
+    }
+
+    .footer-social a {
+      margin-right: 15px;
+      color: #bbb;
+      font-size: 1.2em;
+      transition: color 0.3s;
+    }
+
+    .footer-social a:hover {
+      color: #fff;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid #444;
+      font-size: 0.9em;
+      color: #888;
+      width: 100%;
+    }
+
+    .newsletter {
+      margin-top: 15px;
+    }
+
+    .newsletter input[type="email"] {
+      padding: 8px;
+      width: 70%;
+      border: none;
+      border-radius: 4px 0 0 4px;
+    }
+
+    .newsletter button {
+      padding: 8px 16px;
+      border: none;
+      background-color: #2874f0;
+      color: white;
+      border-radius: 0 4px 4px 0;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <footer>
+    <div class="footer-col">
+      <h4>About Us</h4>
+      <p>Music Wonder World is your one-stop shop for instruments, support, and passion for music.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Shop</a></li>
+        <li><a href="#">Support</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Newsletter</h4>
+      <div class="newsletter">
+        <input type="email" id="newsletterEmail" placeholder="Your email address" />
+        <button onclick="subscribe()">Subscribe</button>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Follow Us</h4>
+      <div class="footer-social">
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      &copy; 2025 Music Wonder World. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    function subscribe() {
+      const emailInput = document.getElementById("newsletterEmail");
+      const email = emailInput.value.trim();
+      if (email === "") {
+        alert("Please enter your email address.");
+        return;
+      }
+      alert(`🎉 Thank you for subscribing, ${email}!`);
+      emailInput.value = "";
+    }
+  </script>
+
+</body>
+</html>

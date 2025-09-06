@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Register | Music Wonder World</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to left, #5f2c82, #49a09d);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .register-box {
+      width: 400px;
+      background: white;
+      padding: 40px 30px;
+      border-radius: 12px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    h2 {
+      color: #5f2c82;
+      margin-bottom: 25px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 1em;
+    }
+
+    .btn {
+      background-color: #49a09d;
+      color: white;
+      border: none;
+      padding: 12px;
+      width: 100%;
+      font-size: 1em;
+      margin-top: 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background-color: #3b8683;
+    }
+
+    .show-password {
+      text-align: right;
+      font-size: 0.8em;
+      cursor: pointer;
+      color: #555;
+      margin-bottom: 10px;
+    }
+
+    .login-btn {
+      margin-top: 20px;
+      background-color: #5f2c82;
+    }
+
+    .login-btn:hover {
+      background-color: #482062;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="register-box">
+    <h2>Register</h2>
+    <form action="/register" method="POST">
+      <input type="text" name="fullname" placeholder="Full Name" required>
+      <input type="email" name="email" placeholder="Email" required>
+      <input type="password" id="register-password" name="password" placeholder="Password" required>
+      <div class="show-password" onclick="togglePassword('register-password')">Show Password</div>
+      <button type="submit" class="btn">Register</button>
+    </form>
+
+    <button onclick="location.href='login.html'" class="btn login-btn">Back to Login</button>
+  </div>
+
+  <script>
+    function togglePassword(id) {
+      const input = document.getElementById(id);
+      input.type = input.type === "password" ? "text" : "password";
+    }
+  </script>
+
+</body>
+</html>
